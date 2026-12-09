@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://cloudflareinsights.com; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#030207">
 
@@ -991,11 +991,11 @@
                   <span class="screenshots-hint">Нажмите на кадр для увеличения</span>
                 </div>
                 <div class="screenshots-grid">
-                  <div class="shot-item" data-index="0"><img src="games/game1/screen1.jpg" alt="Симулятор Пацана — кадр 1" onerror="this.parentElement.style.display='none'; checkShots();"></div>
-                  <div class="shot-item" data-index="1"><img src="games/game1/screen2.jpg" alt="Симулятор Пацана — кадр 2" onerror="this.parentElement.style.display='none'; checkShots();"></div>
-                  <div class="shot-item" data-index="2"><img src="games/game1/screen3.jpg" alt="Симулятор Пацана — кадр 3" onerror="this.parentElement.style.display='none'; checkShots();"></div>
-                  <div class="shot-item" data-index="3"><img src="games/game1/screen4.jpg" alt="Симулятор Пацана — кадр 4" onerror="this.parentElement.style.display='none'; checkShots();"></div>
-                  <div class="shot-item" data-index="4"><img src="games/game1/screen5.jpg" alt="Симулятор Пацана — кадр 5" onerror="this.parentElement.style.display='none'; checkShots();"></div>
+                  <div class="shot-item" data-index="0"><img loading="lazy" src="games/game1/screen1.jpg" alt="Симулятор Пацана — кадр 1" onerror="this.parentElement.style.display='none'; checkShots();"></div>
+                  <div class="shot-item" data-index="1"><img loading="lazy" src="games/game1/screen2.jpg" alt="Симулятор Пацана — кадр 2" onerror="this.parentElement.style.display='none'; checkShots();"></div>
+                  <div class="shot-item" data-index="2"><img loading="lazy" src="games/game1/screen3.jpg" alt="Симулятор Пацана — кадр 3" onerror="this.parentElement.style.display='none'; checkShots();"></div>
+                  <div class="shot-item" data-index="3"><img loading="lazy" src="games/game1/screen4.jpg" alt="Симулятор Пацана — кадр 4" onerror="this.parentElement.style.display='none'; checkShots();"></div>
+                  <div class="shot-item" data-index="4"><img loading="lazy" src="games/game1/screen5.jpg" alt="Симулятор Пацана — кадр 5" onerror="this.parentElement.style.display='none'; checkShots();"></div>
                 </div>
               </div>
 
@@ -1105,6 +1105,23 @@
       if (toTopBtn) {
         toTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
       }
+      /* Плавное кинематографичное появление секций при прокрутке */
+      const revealEls = document.querySelectorAll('.glass-card, .project-card, .founder-card, .metric-card');
+      revealEls.forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(24px)';
+      });
+      const revealObs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.transition = 'opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease';
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+            revealObs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealEls.forEach(el => revealObs.observe(el));
 
       /* 3D-гироскоп наклона карточек и живой прожектор */
       document.querySelectorAll('.spotlight-card').forEach(card => {
