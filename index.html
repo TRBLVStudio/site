@@ -3,61 +3,62 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#06050a">
+
   <title>TRBLV Studio — Официальный сайт студии разработки видеоигр</title>
   <meta name="description" content="TRBLV Studio — независимая российская студия разработки видеоигр, основанная Турбылёвым Дмитрием Александровичем. Создаём мобильные и браузерные игры с характером и живой атмосферой.">
   <meta name="keywords" content="TRBLV Studio, ТРБЛВ Студио, Турбылёв Дмитрий Александрович, Симулятор Пацана, разработка игр, инди-студия">
   <meta name="author" content="Турбылёв Дмитрий Александрович">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://github.io">
+  <link rel="canonical" href="https://trblv.ru">
 
-  <!-- Open Graph / Красивое превью с вашим логотипом в мессенджерах и соцсетях -->
+  <!-- Favicon (иконка во вкладке браузера) -->
+  <link rel="icon" type="image/png" href="banner_min.png">
+  <link rel="apple-touch-icon" href="banner_min.png">
+
+  <!-- Open Graph / Превью в мессенджерах и соцсетях -->
   <meta property="og:site_name" content="TRBLV Studio">
   <meta property="og:title" content="TRBLV Studio — Независимая студия разработки видеоигр">
   <meta property="og:description" content="Официальный сайт TRBLV Studio. Основатель студии — Турбылёв Дмитрий Александрович.">
-  <meta property="og:image" content="https://github.iobanner.png">
+  <meta property="og:image" content="https://trblv.ru">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://github.io">
+  <meta property="og:url" content="https://trblv.ru">
 
-  <!-- Структурированные данные Schema.org для поисковых систем и нейросетей -->
+  <!-- Структурированные данные Schema.org -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "Organization",
-        "@id": "https://github.io#organization",
+        "@id": "https://trblv.ru",
         "name": "TRBLV Studio",
         "alternateName": ["ТРБЛВ Студио", "TRBLV"],
-        "url": "https://github.io",
-        "logo": "https://github.iobanner.png",
-        "image": "https://github.iobanner.png",
+        "url": "https://trblv.ru",
+        "logo": "https://trblv.ru",
+        "image": "https://trblv.ru",
         "description": "Независимая российская студия разработки мобильных и браузерных видеоигр.",
         "foundingDate": "2026",
         "founder": {
           "@type": "Person",
-          "@id": "https://github.io#founder",
+          "@id": "https://trblv.ru",
           "name": "Турбылёв Дмитрий Александрович",
           "givenName": "Дмитрий",
           "familyName": "Турбылёв",
           "additionalName": "Александрович",
           "jobTitle": "Основатель и руководитель студии",
-          "worksFor": {
-            "@id": "https://github.io#organization"
-          }
-        },
-        "sameAs": [
-          "https://vk.ru/trblv.studio"
-        ]
+          "worksFor": { "@id": "https://trblv.ru" }
+        }
       },
       {
         "@type": "WebSite",
-        "@id": "https://github.io#website",
-        "url": "https://github.io",
+        "@id": "https://trblv.ru",
+        "url": "https://trblv.ru",
         "name": "TRBLV Studio",
-        "publisher": {
-          "@id": "https://github.io#organization"
-        },
+        "publisher": { "@id": "https://trblv.ru" },
         "inLanguage": "ru-RU"
       },
       {
@@ -65,13 +66,9 @@
         "name": "Симулятор Пацана",
         "description": "Жизненный симулятор с атмосферой 2000-х, системой прокачки, бизнесом, фракциями и автопарком.",
         "genre": ["Симулятор", "Стратегия"],
-        "gamePlatform": ["Web", "Android"],
-        "author": {
-          "@id": "https://github.io#organization"
-        },
-        "publisher": {
-          "@id": "https://github.io#organization"
-        }
+        "gamePlatform": ["Android", "Web"],
+        "author": { "@id": "https://trblv.ru" },
+        "publisher": { "@id": "https://trblv.ru" }
       }
     ]
   }
@@ -80,20 +77,30 @@
   <style>
     :root {
       --bg-deep: #06050a;
-      --bg-surface: rgba(18, 15, 29, 0.76);
-      --bg-surface-hover: rgba(28, 23, 46, 0.92);
+      --bg-surface: rgba(16, 14, 26, 0.72);
+      --bg-surface-strong: rgba(22, 19, 36, 0.88);
+      --bg-surface-hover: rgba(30, 25, 50, 0.94);
       --neon: #a855f7;
-      --neon-light: #d8b4fe;
+      --neon-bright: #c084fc;
+      --neon-light: #e9d5ff;
       --cyan: #38bdf8;
-      --neon-dim: rgba(168, 85, 247, 0.16);
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --neon-dim: rgba(168, 85, 247, 0.14);
       --border: rgba(255, 255, 255, 0.08);
-      --border-neon: rgba(168, 85, 247, 0.42);
+      --border-light: rgba(255, 255, 255, 0.14);
+      --border-neon: rgba(168, 85, 247, 0.45);
       --text-primary: #f8f7fc;
       --text-secondary: #a8a2b8;
       --text-muted: #6c667d;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-card: 0 24px 60px -15px rgba(0, 0, 0, 0.65);
+      --shadow-neon: 0 12px 35px -8px rgba(168, 85, 247, 0.45);
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -102,6 +109,7 @@
 
     html {
       scroll-behavior: smooth;
+      background-color: var(--bg-deep);
     }
 
     body {
@@ -111,8 +119,22 @@
       line-height: 1.65;
       overflow-x: hidden;
       min-height: 100vh;
-      padding-left: env(safe-area-inset-left);
-      padding-right: env(safe-area-inset-right);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Декоративная сетка и фоновое свечение */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 35%, transparent 100%);
+      z-index: 0;
+      pointer-events: none;
     }
 
     #bg-canvas {
@@ -126,12 +148,12 @@
 
     .ambient-glow {
       position: fixed;
-      top: -15%;
+      top: -18%;
       left: 50%;
       transform: translateX(-50%);
-      width: min(960px, 140vw);
-      height: 520px;
-      background: radial-gradient(ellipse at center, rgba(168, 85, 247, 0.18) 0%, rgba(56, 189, 248, 0.06) 45%, transparent 72%);
+      width: min(1050px, 145vw);
+      height: 560px;
+      background: radial-gradient(ellipse at center, rgba(168, 85, 247, 0.2) 0%, rgba(56, 189, 248, 0.07) 45%, transparent 72%);
       z-index: 0;
       pointer-events: none;
     }
@@ -142,7 +164,7 @@
     }
 
     .container {
-      max-width: 1100px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 0 clamp(18px, 4vw, 32px);
     }
@@ -152,9 +174,9 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(6, 5, 10, 0.84);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      background: rgba(6, 5, 10, 0.82);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
       border-bottom: 1px solid var(--border);
       padding-top: env(safe-area-inset-top);
     }
@@ -163,7 +185,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      height: 72px;
+      height: 74px;
     }
 
     .brand {
@@ -174,13 +196,13 @@
       color: var(--text-primary);
       font-weight: 800;
       font-size: clamp(18px, 2.5vw, 20px);
-      letter-spacing: 1.6px;
+      letter-spacing: 1.5px;
     }
 
     .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
       background: linear-gradient(135deg, #a855f7 0%, #6366f1 100%);
       display: grid;
       place-items: center;
@@ -189,11 +211,19 @@
       font-size: 16px;
       letter-spacing: 0;
       box-shadow: 0 4px 20px rgba(168, 85, 247, 0.45);
+      overflow: hidden;
       flex-shrink: 0;
     }
 
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
     .brand span {
-      color: var(--neon-light);
+      color: var(--neon-bright);
     }
 
     nav.desktop-nav {
@@ -207,28 +237,30 @@
       text-decoration: none;
       font-size: 14px;
       font-weight: 500;
-      letter-spacing: 0.3px;
-      transition: color 0.25s ease;
+      letter-spacing: 0.2px;
+      transition: color 0.22s ease;
     }
 
     nav.desktop-nav a:hover {
-      color: var(--neon-light);
+      color: var(--text-primary);
     }
 
     .nav-cta {
       padding: 9px 18px;
-      border-radius: 9px;
+      border-radius: var(--radius-sm);
       background: var(--neon-dim);
       border: 1px solid var(--border-neon);
       color: var(--neon-light) !important;
       font-weight: 600 !important;
+      transition: all 0.25s ease !important;
     }
 
     .nav-cta:hover {
       background: rgba(168, 85, 247, 0.28);
+      transform: translateY(-1px);
     }
 
-    /* Кнопка мобильного меню */
+    /* Бургер-меню */
     .burger-btn {
       display: none;
       width: 42px;
@@ -240,11 +272,6 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: border-color 0.2s;
-    }
-
-    .burger-btn:hover {
-      border-color: var(--border-neon);
     }
 
     .burger-lines {
@@ -262,142 +289,121 @@
       width: 100%;
       background: var(--text-primary);
       border-radius: 2px;
-      transition: transform 0.3s ease, opacity 0.3s ease;
+      transition: transform 0.28s ease, opacity 0.28s ease;
     }
 
-    .burger-btn.active .burger-lines span:nth-child(1) {
-      transform: translateY(6px) rotate(45deg);
-    }
+    .burger-btn.active .burger-lines span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .burger-btn.active .burger-lines span:nth-child(2) { opacity: 0; }
+    .burger-btn.active .burger-lines span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 
-    .burger-btn.active .burger-lines span:nth-child(2) {
-      opacity: 0;
-    }
-
-    .burger-btn.active .burger-lines span:nth-child(3) {
-      transform: translateY(-6px) rotate(-45deg);
-    }
-
-    /* Мобильная шторка */
     .mobile-drawer {
       display: none;
       flex-direction: column;
       gap: 6px;
       padding: 14px 20px 22px;
-      background: rgba(10, 8, 17, 0.96);
+      background: rgba(10, 8, 17, 0.97);
       border-bottom: 1px solid var(--border-neon);
       backdrop-filter: blur(22px);
     }
 
-    .mobile-drawer.open {
-      display: flex;
-    }
+    .mobile-drawer.open { display: flex; }
 
     .mobile-drawer a {
-      color: var(--text-primary);
+      color: var(--text-secondary);
       text-decoration: none;
-      font-size: 16px;
-      font-weight: 600;
-      padding: 12px 14px;
+      font-size: 15px;
+      font-weight: 500;
+      padding: 11px 14px;
       border-radius: 10px;
-      transition: background 0.2s;
+      transition: background 0.2s, color 0.2s;
     }
 
-    .mobile-drawer a:hover,
-    .mobile-drawer a:active {
+    .mobile-drawer a:hover {
       background: var(--neon-dim);
-      color: var(--neon-light);
+      color: var(--text-primary);
     }
 
-    /* Главный экран */
-    .hero {
-      padding: clamp(32px, 6vw, 64px) 0 clamp(48px, 7vw, 76px);
+    /* Первый экран (Hero) */
+
+        .hero {
+      padding: clamp(54px, 8vw, 96px) 0 clamp(44px, 6vw, 72px);
+      text-align: center;
     }
 
     .hero-banner-wrap {
-      position: relative;
-      border-radius: clamp(16px, 2.5vw, 24px);
-      overflow: hidden;
-      border: 1px solid var(--border-neon);
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.8), 0 0 50px rgba(168, 85, 247, 0.24);
-      margin-bottom: clamp(28px, 4vw, 44px);
-      background: #08060e;
-    }
-
-    .hero-banner-wrap::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-      pointer-events: none;
+      max-width: 680px;
+      margin: 0 auto 28px;
+      border-radius: var(--radius-lg);
+      padding: 4px;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.5), rgba(56, 189, 248, 0.25), rgba(255, 255, 255, 0.06));
+      box-shadow: var(--shadow-card), 0 0 60px rgba(168, 85, 247, 0.16);
     }
 
     .hero-banner-wrap img {
-      display: block;
       width: 100%;
       height: auto;
-      aspect-ratio: 21 / 9;
-      object-fit: cover;
-      object-position: center;
+      display: block;
+      border-radius: 16px;
+      background: #0b0914;
     }
 
-    .eyebrow {
+    .badge-pill {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 7px 15px;
+      gap: 8px;
+      padding: 7px 16px;
       border-radius: 999px;
-      background: var(--bg-surface);
+      background: rgba(168, 85, 247, 0.12);
       border: 1px solid var(--border-neon);
       color: var(--neon-light);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1.4px;
-      text-transform: uppercase;
-      margin-bottom: 22px;
-      backdrop-filter: blur(10px);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      margin-bottom: 20px;
     }
 
-    .eyebrow-dot {
+    .badge-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--neon);
-      box-shadow: 0 0 12px var(--neon);
+      background: var(--neon-bright);
+      box-shadow: 0 0 10px var(--neon-bright);
+      animation: pulse 2.2s infinite;
     }
 
-    h1 {
-      font-size: clamp(30px, 5.5vw, 60px);
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .hero h1 {
+      font-size: clamp(30px, 5.2vw, 54px);
       font-weight: 800;
-      line-height: 1.1;
+      line-height: 1.14;
       letter-spacing: -0.02em;
-      margin-bottom: 22px;
-      max-width: 860px;
-    }
-
-    .text-gradient {
-      background: linear-gradient(120deg, #ffffff 0%, #d8b4fe 45%, #38bdf8 100%);
+      max-width: 820px;
+      margin: 0 auto 20px;
+      background: linear-gradient(180deg, #ffffff 25%, #cbbbe8 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .hero-lead {
-      font-size: clamp(16px, 2.2vw, 20px);
+    .hero-sub {
+      font-size: clamp(15px, 2vw, 18px);
       color: var(--text-secondary);
-      line-height: 1.65;
-      margin-bottom: 34px;
-      max-width: 740px;
+      max-width: 720px;
+      margin: 0 auto 34px;
     }
 
-    .hero-lead strong {
-      color: var(--text-primary);
-      font-weight: 600;
-    }
+    .hero-sub strong { color: var(--text-primary); font-weight: 600; }
 
     .hero-actions {
       display: flex;
+      justify-content: center;
+      align-items: center;
       flex-wrap: wrap;
       gap: 14px;
+      margin-bottom: 52px;
     }
 
     .btn {
@@ -405,603 +411,715 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      padding: 15px 28px;
-      min-height: 52px;
-      border-radius: 12px;
+      padding: 14px 26px;
+      border-radius: var(--radius-md);
       font-size: 15px;
-      font-weight: 700;
+      font-weight: 600;
       text-decoration: none;
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      border: 1px solid transparent;
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #a855f7 0%, #6366f1 100%);
+      background: linear-gradient(135deg, #9333ea 0%, #6366f1 100%);
       color: #ffffff;
-      box-shadow: 0 10px 30px rgba(168, 85, 247, 0.35);
+      box-shadow: var(--shadow-neon);
     }
 
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 14px 38px rgba(168, 85, 247, 0.5);
+      box-shadow: 0 16px 40px -6px rgba(168, 85, 247, 0.6);
     }
 
-    .btn-glass {
-      background: var(--bg-surface);
+    .btn-secondary {
+      background: var(--bg-surface-strong);
+      border-color: var(--border-light);
       color: var(--text-primary);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(12px);
     }
 
-    .btn-glass:hover {
-      border-color: var(--border-neon);
+    .btn-secondary:hover {
       background: var(--bg-surface-hover);
+      border-color: var(--border-neon);
       transform: translateY(-2px);
     }
 
-    /* Полоса показателей */
-    .metrics {
+    .metrics-bar {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 1px;
-      background: var(--border);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      margin-bottom: clamp(56px, 8vw, 84px);
+      gap: 16px;
+      max-width: 840px;
+      margin: 0 auto;
     }
 
-    .metric-item {
-      background: rgba(14, 12, 22, 0.9);
-      backdrop-filter: blur(12px);
-      padding: clamp(20px, 3vw, 28px);
+    .metric-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 18px;
+      backdrop-filter: blur(16px);
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .metric-card:hover {
+      border-color: var(--border-neon);
+      transform: translateY(-2px);
     }
 
     .metric-value {
-      font-size: clamp(22px, 3vw, 28px);
+      font-size: clamp(20px, 2.8vw, 24px);
       font-weight: 800;
-      color: var(--neon-light);
+      color: var(--text-primary);
       margin-bottom: 4px;
     }
 
-    .metric-label {
-      font-size: 12px;
-      color: var(--text-secondary);
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-    }
+    .metric-label { font-size: 13px; color: var(--text-secondary); }
 
-    /* Секции */
-    section {
-      padding: clamp(38px, 6vw, 56px) 0;
-    }
+    section { padding: clamp(52px, 7vw, 88px) 0; }
 
-    .section-head {
-      margin-bottom: clamp(24px, 4vw, 36px);
-    }
+    .section-head { text-align: center; margin-bottom: clamp(32px, 5vw, 48px); }
 
     .section-kicker {
-      color: var(--cyan);
+      display: inline-block;
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 1.6px;
       text-transform: uppercase;
-      margin-bottom: 8px;
+      letter-spacing: 1.8px;
+      color: var(--neon-bright);
+      margin-bottom: 10px;
     }
 
-    h2 {
-      font-size: clamp(24px, 4vw, 36px);
+    .section-title {
+      font-size: clamp(24px, 3.8vw, 36px);
       font-weight: 800;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
     }
 
-    /* Сетка преимуществ */
-    .features-grid {
+    .standards-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 20px;
     }
 
-    .feature-card {
+    .glass-card {
       background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: clamp(24px, 3.5vw, 32px);
-      backdrop-filter: blur(14px);
-      transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+      border-radius: var(--radius-lg);
+      padding: 28px 26px;
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
     }
 
-    .feature-card:hover {
-      transform: translateY(-4px);
+    .glass-card:hover {
       border-color: var(--border-neon);
-      background: var(--bg-surface-hover);
+      background: var(--bg-surface-strong);
+      transform: translateY(-3px);
     }
 
-    .feature-num {
+    .card-num {
       font-size: 12px;
-      font-weight: 800;
-      color: var(--neon-light);
-      letter-spacing: 1.5px;
-      margin-bottom: 14px;
-    }
-
-    .feature-card h3 {
-      font-size: 19px;
       font-weight: 700;
-      margin-bottom: 10px;
+      letter-spacing: 1.4px;
+      color: var(--cyan);
+      margin-bottom: 14px;
+      display: block;
     }
 
-    .feature-card p {
-      font-size: 15px;
-      color: var(--text-secondary);
-    }
+    .glass-card h3 { font-size: 20px; font-weight: 700; margin-bottom: 10px; }
+    .glass-card p { font-size: 14.5px; color: var(--text-secondary); }
+    .projects-stack { display: flex; flex-direction: column; gap: 28px; }
 
-    /* Витрина игры */
-    .showcase-card {
-      background: linear-gradient(145deg, rgba(24, 19, 38, 0.92) 0%, rgba(11, 9, 18, 0.96) 100%);
-      border: 1px solid var(--border-neon);
-      border-radius: 22px;
-      padding: clamp(24px, 4.5vw, 44px);
+    .project-card {
+      background: var(--bg-surface-strong);
+      border: 1px solid var(--border-light);
+      border-radius: 24px;
+      padding: clamp(24px, 4vw, 38px);
+      backdrop-filter: blur(22px);
+      box-shadow: var(--shadow-card);
       position: relative;
       overflow: hidden;
-      backdrop-filter: blur(16px);
     }
 
-    .showcase-card::after {
+    .project-card::before {
       content: "";
       position: absolute;
-      top: -60px;
-      right: -60px;
-      width: 280px;
-      height: 280px;
-      background: radial-gradient(circle, rgba(168, 85, 247, 0.18) 0%, transparent 70%);
-      pointer-events: none;
+      top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--neon), var(--cyan), transparent);
+      opacity: 0.85;
     }
 
-    .pill-row {
+    .project-card.in-dev::before {
+      background: linear-gradient(90deg, transparent, var(--amber), var(--neon), transparent);
+    }
+
+    .project-header {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
       margin-bottom: 18px;
     }
 
-    .pill {
+    .project-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .tag {
       font-size: 12px;
       font-weight: 600;
       padding: 5px 12px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.06);
       border: 1px solid var(--border);
       color: var(--text-secondary);
     }
 
-    .pill-neon {
-      background: var(--neon-dim);
-      border-color: var(--border-neon);
-      color: var(--neon-light);
+    .tag-release {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
     }
 
-    .showcase-card h3 {
-      font-size: clamp(24px, 3.5vw, 32px);
+    .tag-dev {
+      background: rgba(245, 158, 11, 0.15);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tag-dev-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #fbbf24;
+      animation: pulse 1.8s infinite;
+    }
+
+    .project-index { font-size: 13px; font-weight: 700; color: var(--text-muted); letter-spacing: 1px; }
+
+    .project-title {
+      font-size: clamp(24px, 3.4vw, 32px);
       font-weight: 800;
-      margin-bottom: 14px;
+      color: var(--text-primary);
+      margin-bottom: 12px;
     }
 
-    .showcase-card p {
-      font-size: clamp(15px, 2vw, 16px);
+    .project-desc {
+      font-size: 15.5px;
       color: var(--text-secondary);
-      max-width: 740px;
+      max-width: 820px;
       margin-bottom: 26px;
     }
 
-    .platforms {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-    }
+    .project-desc strong { color: var(--text-primary); }
 
-    .platform-badge {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-primary);
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      padding: 7px 14px;
-      border-radius: 8px;
-    }
+    .screenshots-block { margin-bottom: 28px; }
 
-    /* Досье основателя */
-    .dossier-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-neon);
-      border-radius: 20px;
-      padding: clamp(24px, 4vw, 40px);
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-      backdrop-filter: blur(14px);
-    }
-
-    .dossier-role {
+    .screenshots-label, .stores-label {
       font-size: 12px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 1.4px;
-      color: var(--cyan);
-    }
-
-    .dossier-name {
-      font-size: clamp(21px, 3.2vw, 28px);
-      font-weight: 800;
-      color: var(--text-primary);
-      margin-top: 4px;
-    }
-
-    .dossier-text {
-      color: var(--text-secondary);
-      font-size: 15px;
-      max-width: 780px;
-    }
-
-    /* Подвал */
-    footer {
-      margin-top: clamp(56px, 8vw, 80px);
-      padding: 32px 0 calc(40px + env(safe-area-inset-bottom));
-      border-top: 1px solid var(--border);
       color: var(--text-muted);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .screenshots-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+
+    .shot-item {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: rgba(10, 8, 18, 0.9);
+      aspect-ratio: 9 / 16;
+      cursor: zoom-in;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .shot-item:hover { transform: translateY(-3px); border-color: var(--border-neon); }
+    .shot-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .stores-row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .store-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
       font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.22s ease;
+      border: 1px solid var(--border-light);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+    }
+
+    .store-btn.active-store {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.22), rgba(56, 189, 248, 0.14));
+      border-color: var(--border-neon);
+      box-shadow: 0 8px 24px -6px rgba(168, 85, 247, 0.35);
+    }
+
+    .store-btn.active-store:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.34), rgba(56, 189, 248, 0.22));
+      border-color: var(--neon-bright);
+    }
+
+    .store-btn.soon-store { opacity: 0.58; cursor: default; pointer-events: none; }
+
+    .store-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+    }
+
+    .store-badge.soon { background: rgba(255, 255, 255, 0.08); color: var(--text-secondary); }
+
+    .dev-progress-wrap {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      max-width: 560px;
+    }
+
+    .dev-progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .dev-progress-top span:first-child { color: var(--text-secondary); }
+    .dev-progress-top span:last-child { color: #fcd34d; }
+
+    .dev-bar-track { height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); overflow: hidden; }
+    .dev-bar-fill { width: 35%; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #f59e0b, #a855f7); }
+
+    .founder-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: clamp(26px, 4vw, 40px);
+      backdrop-filter: blur(18px);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .founder-role { font-size: 13px; font-weight: 700; color: var(--neon-bright); text-transform: uppercase; letter-spacing: 1px; }
+    .founder-name { font-size: clamp(22px, 3vw, 28px); font-weight: 800; color: var(--text-primary); }
+    .founder-text { font-size: 15px; color: var(--text-secondary); max-width: 820px; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0 calc(36px + env(safe-area-inset-bottom));
+      background: rgba(4, 3, 8, 0.8);
     }
 
     .footer-inner {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
       gap: 18px;
     }
 
-    .footer-inner strong {
+    .footer-copy { font-size: 13.5px; color: var(--text-secondary); }
+    .footer-copy strong { color: var(--text-primary); }
+
+    .footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+
+    .footer-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
       color: var(--text-secondary);
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 24px;
-    }
-
-    .footer-links a {
-      color: var(--neon-light);
       text-decoration: none;
-      font-weight: 600;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: all 0.2s ease;
     }
 
-    .footer-links a:hover {
-      text-decoration: underline;
+    .footer-link-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-neon);
+      background: var(--neon-dim);
     }
 
-    .reveal {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(4, 3, 8, 0.92);
+      backdrop-filter: blur(14px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
     }
 
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 88vh;
+      border-radius: 16px;
+      border: 1px solid var(--border-neon);
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.85);
     }
 
-    /* Адаптация под планшеты (до 960px) */
-    @media (max-width: 960px) {
-      .features-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
+    @media (max-width: 860px) {
+      nav.desktop-nav { display: none; }
+      .burger-btn { display: flex; }
+      .standards-grid { grid-template-columns: 1fr; }
+      .screenshots-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
-    /* Адаптация под смартфоны (до 700px) */
-    @media (max-width: 700px) {
-      nav.desktop-nav {
-        display: none;
-      }
-
-      .burger-btn {
-        display: flex;
-      }
-
-      .hero-banner-wrap img {
-        aspect-ratio: 16 / 9;
-        object-fit: contain;
-        background: radial-gradient(circle at center, #140f24 0%, #06050a 100%);
-      }
-
-      .hero-actions {
-        flex-direction: column;
-      }
-
-      .hero-actions .btn {
-        width: 100%;
-      }
-
-      .metrics {
-        grid-template-columns: 1fr;
-      }
-
-      .features-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .footer-inner {
-        flex-direction: column;
-        align-items: flex-start;
-      }
+    @media (max-width: 560px) {
+      .metrics-bar { grid-template-columns: 1fr; }
+      .hero-actions .btn { width: 100%; }
+      .store-btn { width: 100%; justify-content: space-between; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
     }
   </style>
 </head>
 <body>
-
-  <canvas id="bg-canvas"></canvas>
-  <div class="ambient-glow"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="ambient-glow" aria-hidden="true"></div>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
 
   <div class="wrapper">
     <header>
       <div class="container nav-inner">
-        <a href="#" class="brand">
-          <div class="brand-mark">T</div>
-          TRBLV <span>STUDIO</span>
+        <a href="#top" class="brand" aria-label="TRBLV Studio — На главную">
+          <div class="brand-mark">
+            <img src="banner_min.png" alt="T" onerror="this.remove(); this.parentElement.textContent='T';">
+          </div>
+          <div>TRBLV <span>STUDIO</span></div>
         </a>
 
-        <nav class="desktop-nav">
-          <a href="#philosophy">Подход</a>
+        <nav class="desktop-nav" aria-label="Основная навигация">
+          <a href="#standards">Подход</a>
           <a href="#projects">Проекты</a>
           <a href="#founder">Об основателе</a>
-          <a href="https://vk.ru/trblv.studio" target="_blank" rel="noopener" class="nav-cta">Сообщество ВК</a>
+          <a href="https://vk.ru/trblv.studio" target="_blank" rel="noopener noreferrer" class="nav-cta">Сообщество ВК</a>
         </nav>
 
         <button class="burger-btn" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false">
-          <div class="burger-lines">
-            <span></span>
-            <span></span>
-            <span></span>
-          </div>
+          <span class="burger-lines"><span></span><span></span><span></span></span>
         </button>
       </div>
 
-      <nav class="mobile-drawer" id="mobileDrawer">
-        <a href="#philosophy" class="drawer-link">Подход и стандарты</a>
-        <a href="#projects" class="drawer-link">Проекты студии</a>
-        <a href="#founder" class="drawer-link">Об основателе</a>
-        <a href="https://vk.ru/trblv.studio" target="_blank" rel="noopener" class="drawer-link">Сообщество ВКонтакте →</a>
-      </nav>
+      <div class="mobile-drawer" id="mobileDrawer">
+        <a href="#standards">Подход и стандарты</a>
+        <a href="#projects">Проекты студии</a>
+        <a href="#founder">Об основателе</a>
+        <a href="https://vk.ru/trblv.studio" target="_blank" rel="noopener noreferrer">Сообщество ВКонтакте →</a>
+      </div>
     </header>
 
-    <main class="container">
+    <main id="top">
       <section class="hero">
-        <div class="hero-banner-wrap">
-          <img src="banner.png" alt="TRBLV Studio — Официальный логотип студии разработки игр">
-        </div>
-
-        <div class="eyebrow">
-          <span class="eyebrow-dot"></span>
-          Независимая игровая студия
-        </div>
-        <h1>Создаём игры с <span class="text-gradient">характером</span> и живой атмосферой</h1>
-        <p class="hero-lead">
-          <strong>TRBLV Studio</strong> — российская студия разработки видеоигр, основанная <strong>Турбылёвым Дмитрием Александровичем</strong>. Мы проектируем яркие мобильные и браузерные игры полного цикла: от смелых концепций и авторского юмора до выверенного геймплея.
-        </p>
-        <div class="hero-actions">
-          <a href="#projects" class="btn btn-primary">Смотреть проекты</a>
-          <a href="https://vk.ru/trblv.studio" target="_blank" rel="noopener" class="btn btn-glass">Официальное сообщество VK</a>
-        </div>
-      </section>
-
-      <div class="metrics reveal">
-        <div class="metric-item">
-          <div class="metric-value">Full Cycle</div>
-          <div class="metric-label">Полный цикл разработки</div>
-        </div>
-        <div class="metric-item">
-          <div class="metric-value">Cross-Platform</div>
-          <div class="metric-label">Android и Web / HTML5</div>
-        </div>
-        <div class="metric-item">
-          <div class="metric-value">2026</div>
-          <div class="metric-label">Год основания студии</div>
-        </div>
-      </div>
-
-      <section id="philosophy" class="reveal">
-        <div class="section-head">
-          <div class="section-kicker">Философия разработки</div>
-          <h2>Стандарты качества TRBLV Studio</h2>
-        </div>
-        <div class="features-grid">
-          <div class="feature-card">
-            <div class="feature-num">01 / ГЕЙМПЛЕЙ</div>
-            <h3>Затягивающие механики</h3>
-            <p>Фокусируемся на понятном, отзывчивом управлении и глубокой прогрессии, которая удерживает интерес с первой минуты.</p>
+        <div class="container">
+          <div class="hero-banner-wrap">
+            <img src="banner.png" alt="TRBLV Studio — Официальный логотип студии разработки игр">
           </div>
-          <div class="feature-card">
-            <div class="feature-num">02 / СТИЛЬ</div>
-            <h3>Узнаваемая атмосфера</h3>
-            <p>Прорабатываем визуальный язык, звук и подачу каждой сцены так, чтобы проект запоминался на фоне однотипных игр.</p>
-          </div>
-          <div class="feature-card">
-            <div class="feature-num">03 / ТЕХНОЛОГИИ</div>
-            <h3>Высокая оптимизация</h3>
-            <p>Обеспечиваем быстрый запуск и стабильную работу на любых смартфонах, планшетах и в браузерах без лишней нагрузки.</p>
-          </div>
-        </div>
-      </section>
 
-      <section id="projects" class="reveal">
-        <div class="section-head">
-          <div class="section-kicker">Портфолио</div>
-          <h2>Релизы и проекты в разработке</h2>
-        </div>
-        <div class="showcase-card">
-          <div class="pill-row">
-            <span class="pill pill-neon">Дебютный релиз</span>
-            <span class="pill">Симулятор</span>
-            <span class="pill">Стратегия</span>
+          <div class="badge-pill">
+            <span class="badge-dot"></span>
+            Независимая игровая студия
           </div>
-          <h3>Симулятор Пацана</h3>
-          <p>
-            Атмосферный жизненный симулятор в эстетике 2000-х от студии <strong>TRBLV Studio</strong>. Пройди путь с нуля до вершины: выбирай фракцию, прокачивай характеристики, открывай собственный бизнес, собирай автопарк и поднимай авторитет на районе.
+
+          <h1>Создаём игры с характером и живой атмосферой</h1>
+
+          <p class="hero-sub">
+            <strong>TRBLV Studio</strong> — российская студия разработки видеоигр, основанная <strong>Турбылёвым Дмитрием Александровичем</strong>. Мы проектируем яркие мобильные и браузерные игры полного цикла: от смелых концепций и авторского юмора до выверенного геймплея.
           </p>
-          <div class="platforms">
-            <span class="platform-badge">VK Игры</span>
-            <span class="platform-badge">Яндекс Игры</span>
-            <span class="platform-badge">RuStore</span>
-            <span class="platform-badge">Huawei AppGallery</span>
+
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">Смотреть проекты</button>
+            <button type="button" class="btn btn-secondary" data-url="https://vk.ru/trblv.studio" onclick="window.open(this.dataset.url,'_blank','noopener,noreferrer')">Официальное сообщество VK</button>
+          </div>
+
+          <div class="metrics-bar">
+            <div class="metric-card">
+              <div class="metric-value">Full Cycle</div>
+              <div class="metric-label">Полный цикл разработки</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-value">Cross-Platform</div>
+              <div class="metric-label">Android и Web / HTML5</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-value">2026</div>
+              <div class="metric-label">Год основания студии</div>
+            </div>
           </div>
         </div>
       </section>
 
-      <section id="founder" class="reveal">
-        <div class="section-head">
-          <div class="section-kicker">Официальная информация</div>
-          <h2>Основатель студии</h2>
-        </div>
-        <div class="dossier-card">
-          <div>
-            <div class="dossier-role">Основатель и руководитель TRBLV Studio</div>
-            <div class="dossier-name">Турбылёв Дмитрий Александрович</div>
+      <section id="standards">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-kicker">Философия разработки</span>
+            <h2 class="section-title">Стандарты качества TRBLV Studio</h2>
           </div>
-          <p class="dossier-text">
-            Студия <strong>TRBLV Studio</strong> основана <strong>Турбылёвым Дмитрием Александровичем</strong> как независимая команда разработки цифровых развлечений. Все права на фирменное наименование TRBLV Studio и выпускаемые игровые проекты принадлежат основателю студии.
-          </p>
+
+          <div class="standards-grid">
+            <article class="glass-card">
+              <span class="card-num">01 / ГЕЙМПЛЕЙ</span>
+              <h3>Затягивающие механики</h3>
+              <p>Фокусируемся на понятном, отзывчивом управлении и глубокой прогрессии, которая удерживает интерес с первой минуты.</p>
+            </article>
+
+            <article class="glass-card">
+              <span class="card-num">02 / СТИЛЬ</span>
+              <h3>Узнаваемая атмосфера</h3>
+              <p>Прорабатываем визуальный язык, звук и подачу каждой сцены так, чтобы проект запоминался на фоне однотипных игр.</p>
+            </article>
+
+            <article class="glass-card">
+              <span class="card-num">03 / ТЕХНОЛОГИИ</span>
+              <h3>Высокая оптимизация</h3>
+              <p>Обеспечиваем быстрый запуск и стабильную работу на любых смартфонах, планшетах и в браузерах без лишней нагрузки.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-kicker">Портфолио</span>
+            <h2 class="section-title">Релизы и проекты в разработке</h2>
+          </div>
+
+          <div class="projects-stack">
+            <!-- ПРОЕКТ №1 -->
+            <article class="project-card">
+              <div class="project-header">
+                <div class="project-tags">
+                  <span class="tag tag-release">● Доступно для скачивания</span>
+                  <span class="tag">Дебютный релиз</span>
+                  <span class="tag">Симулятор</span>
+                  <span class="tag">Стратегия</span>
+                </div>
+                <span class="project-index">ПРОЕКТ #01</span>
+              </div>
+
+              <h3 class="project-title">Симулятор Пацана</h3>
+              <p class="project-desc">
+                Атмосферный жизненный симулятор в эстетике 2000-х от студии <strong>TRBLV Studio</strong>. Пройди путь с нуля до вершины: выбирай фракцию, прокачивай характеристики, открывай собственный бизнес, собирай автопарк и поднимай авторитет на районе.
+              </p>
+
+              <div class="screenshots-block" id="screenshotsBlock">
+                <span class="screenshots-label">Кадры из игры</span>
+                <div class="screenshots-grid">
+                  <div class="shot-item"><img src="screen1.jpg" alt="Симулятор Пацана — кадр 1" onerror="this.parentElement.style.display='none'; checkShots();"></div>
+                  <div class="shot-item"><img src="screen2.jpg" alt="Симулятор Пацана — кадр 2" onerror="this.parentElement.style.display='none'; checkShots();"></div>
+                  <div class="shot-item"><img src="screen3.jpg" alt="Симулятор Пацана — кадр 3" onerror="this.parentElement.style.display='none'; checkShots();"></div>
+                  <div class="shot-item"><img src="screen4.jpg" alt="Симулятор Пацана — кадр 4" onerror="this.parentElement.style.display='none'; checkShots();"></div>
+                </div>
+              </div>
+
+              <div>
+                <span class="stores-label">Площадки и магазины приложений</span>
+                <div class="stores-row">
+                  <button type="button" class="store-btn active-store" data-url="https://www.rustore.ru/catalog/app/com.trblv.simulyatorpatsana" onclick="window.open(this.dataset.url,'_blank','noopener,noreferrer')">
+                    <span>RuStore</span>
+                    <span class="store-badge">Играть</span>
+                  </button>
+                  <button type="button" class="store-btn active-store" data-url="https://appgallery.huawei.com/app/C12006063" onclick="window.open(this.dataset.url,'_blank','noopener,noreferrer')">
+                    <span>Huawei AppGallery</span>
+                    <span class="store-badge">Играть</span>
+                  </button>
+                  <div class="store-btn soon-store">
+                    <span>Яндекс Игры</span>
+                    <span class="store-badge soon">Скоро</span>
+                  </div>
+                  <div class="store-btn soon-store">
+                    <span>VK Игры</span>
+                    <span class="store-badge soon">Скоро</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- ПРОЕКТ №2 -->
+            <article class="project-card in-dev">
+              <div class="project-header">
+                <div class="project-tags">
+                  <span class="tag tag-dev"><span class="tag-dev-dot"></span> В разработке</span>
+                  <span class="tag">Новый проект</span>
+                  <span class="tag">Android / Web</span>
+                </div>
+                <span class="project-index">ПРОЕКТ #02</span>
+              </div>
+
+              <h3 class="project-title">Новый игровой проект TRBLV Studio</h3>
+              <p class="project-desc">
+                Команда студии уже работает над следующей игрой. Готовим новые игровые механики, проработанный мир и фирменную подачу. Следите за дневниками разработки и первыми тизерами в нашем официальном сообществе ВКонтакте.
+              </p>
+
+              <div class="dev-progress-wrap">
+                <div class="dev-progress-top">
+                  <span>Статус производства: Прототип и базовые механики</span>
+                  <span>В процессе</span>
+                </div>
+                <div class="dev-bar-track">
+                  <div class="dev-bar-fill"></div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="founder">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-kicker">Официальная информация</span>
+            <h2 class="section-title">Основатель студии</h2>
+          </div>
+
+          <div class="founder-card">
+            <div class="founder-role">Основатель и руководитель TRBLV Studio</div>
+            <div class="founder-name">Турбылёв Дмитрий Александрович</div>
+            <p class="founder-text">
+              Студия <strong>TRBLV Studio</strong> основана <strong>Турбылёвым Дмитрием Александровичем</strong> как независимая команда разработки цифровых развлечений. Все права на фирменное наименование TRBLV Studio и выпускаемые игровые проекты принадлежат основателю студии.
+            </p>
+          </div>
         </div>
       </section>
     </main>
 
     <footer>
       <div class="container footer-inner">
-        <div>© 2026 <strong>TRBLV Studio</strong>. Основатель: <strong>Турбылёв Дмитрий Александрович</strong>.</div>
+        <div class="footer-copy">
+          © 2026 <strong>TRBLV Studio</strong>. Основатель: <strong>Турбылёв Дмитрий Александрович</strong>.
+        </div>
         <div class="footer-links">
-          <a href="https://vk.ru/trblv.studio" target="_blank" rel="noopener">ВКонтакте</a>
-          <a href="https://github.io">Официальный сайт</a>
+          <button type="button" class="footer-link-btn" data-url="https://vk.ru/trblv.studio" onclick="window.open(this.dataset.url,'_blank','noopener,noreferrer')">ВКонтакте</button>
+          <button type="button" class="footer-link-btn" onclick="window.location.href='privacy.html'">Политика конфиденциальности</button>
         </div>
       </div>
     </footer>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр скриншота">
+    <img id="lightboxImg" src="" alt="Увеличенный кадр из игры">
   </div>
 
   <script>
     const burgerBtn = document.getElementById('burgerBtn');
     const mobileDrawer = document.getElementById('mobileDrawer');
 
-    burgerBtn.addEventListener('click', () => {
-      const isOpen = mobileDrawer.classList.toggle('open');
-      burgerBtn.classList.toggle('active', isOpen);
-      burgerBtn.setAttribute('aria-expanded', isOpen);
-    });
-
-    document.querySelectorAll('.drawer-link').forEach(link => {
-      link.addEventListener('click', () => {
-        mobileDrawer.classList.remove('open');
-        burgerBtn.classList.remove('active');
-        burgerBtn.setAttribute('aria-expanded', 'false');
+    if (burgerBtn && mobileDrawer) {
+      burgerBtn.addEventListener('click', () => {
+        const isOpen = mobileDrawer.classList.toggle('open');
+        burgerBtn.classList.toggle('active', isOpen);
+        burgerBtn.setAttribute('aria-expanded', String(isOpen));
       });
-    });
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
+      mobileDrawer.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileDrawer.classList.remove('open');
+          burgerBtn.classList.remove('active');
+          burgerBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    function checkShots() {
+      const items = document.querySelectorAll('.shot-item');
+      const visible = Array.from(items).filter(el => el.style.display !== 'none');
+      if (visible.length === 0) {
+        const block = document.getElementById('screenshotsBlock');
+        if (block) block.style.display = 'none';
+      }
+    }
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+
+    document.querySelectorAll('.shot-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const img = item.querySelector('img');
+        if (img && img.complete && img.naturalWidth > 0) {
+          lightboxImg.src = img.src;
+          lightbox.classList.add('open');
         }
       });
-    }, { threshold: 0.1 });
+    });
 
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    if (lightbox) {
+      lightbox.addEventListener('click', () => {
+        lightbox.classList.remove('open');
+        lightboxImg.src = '';
+      });
+    }
 
-    const canvas = document.getElementById('bg-canvas');
-    const ctx = canvas.getContext('2d');
-    let width, height, particles;
-    const pointer = { x: null, y: null };
+    (function initParticles() {
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const canvas = document.getElementById('bg-canvas');
+      if (!canvas || prefersReduced) return;
 
-    window.addEventListener('mousemove', (e) => {
-      pointer.x = e.clientX;
-      pointer.y = e.clientY;
-    }, { passive: true });
+      const ctx = canvas.getContext('2d');
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
+      const count = Math.min(48, Math.floor((width * height) / 28000));
 
-    window.addEventListener('touchmove', (e) => {
-      if (e.touches && e.touches[0]) {
-        pointer.x = e.touches[0].clientX;
-        pointer.y = e.touches[0].clientY;
-      }
-    }, { passive: true });
-
-    window.addEventListener('touchend', () => {
-      pointer.x = null;
-      pointer.y = null;
-    }, { passive: true });
-
-    function initCanvas() {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-      const isMobile = width < 700;
-      const maxParticles = isMobile ? 32 : 70;
-      const count = Math.min(Math.floor((width * height) / 18000), maxParticles);
-      particles = Array.from({ length: count }, () => ({
+      const particles = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.35,
-        vy: (Math.random() - 0.5) * 0.35,
-        r: Math.random() * 1.7 + 0.6
+        r: Math.random() * 1.6 + 0.5,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: (Math.random() - 0.5) * 0.25,
+        alpha: Math.random() * 0.45 + 0.15
       }));
-    }
 
-    function animate() {
-      ctx.clearRect(0, 0, width, height);
-      const linkDist = width < 700 ? 105 : 135;
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
 
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-        p.x += p.vx;
-        p.y += p.vy;
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0) p.x = width;
+          if (p.x > width) p.x = 0;
+          if (p.y < 0) p.y = height;
+          if (p.y > height) p.y = 0;
 
-        if (p.x < 0 || p.x > width) p.vx *= -1;
-        if (p.y < 0 || p.y > height) p.vy *= -1;
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(168, 85, 247, 0.45)';
-        ctx.fill();
-
-        for (let j = i + 1; j < particles.length; j++) {
-          const p2 = particles[j];
-          const dx = p.x - p2.x;
-          const dy = p.y - p2.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist < linkDist) {
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(p2.x, p2.y);
-            ctx.strokeStyle = `rgba(168, 85, 247, ${0.15 * (1 - dist / linkDist)})`;
-            ctx.lineWidth = 0.75;
-            ctx.stroke();
-          }
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(192, 132, 252, ${p.alpha})`;
+          ctx.fill();
         }
-
-        if (pointer.x !== null) {
-          const mdx = p.x - pointer.x;
-          const mdy = p.y - pointer.y;
-          const mdist = Math.hypot(mdx, mdy);
-          if (mdist < 165) {
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(pointer.x, pointer.y);
-            ctx.strokeStyle = `rgba(56, 189, 248, ${0.25 * (1 - mdist / 165)})`;
-            ctx.lineWidth = 0.95;
-            ctx.stroke();
-          }
-        }
+        requestAnimationFrame(draw);
       }
-      requestAnimationFrame(animate);
-    }
 
-    window.addEventListener('resize', initCanvas);
-    initCanvas();
-    animate();
+      draw();
+    })();
   </script>
 </body>
 </html>
