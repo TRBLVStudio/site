@@ -840,6 +840,45 @@
           <div class="hero-banner-wrap">
             <img src="banner.png" alt="TRBLV Studio — Официальный логотип студии разработки игр">
           </div>
+          <div style="margin: 0 auto 18px; width: 110px; height: 110px; position: relative;">
+            <canvas id="crystal3d" width="220" height="220" style="width: 110px; height: 110px; cursor: grab;"></canvas>
+          </div>
+          <script>
+            (function() {
+              const c = document.getElementById('crystal3d');
+              if (!c) return;
+              const ctx = c.getContext('2d');
+              let ax = 0.4, ay = 0, speed = 0.015;
+              c.addEventListener('mouseenter', () => speed = 0.06);
+              c.addEventListener('mouseleave', () => speed = 0.015);
+              const pts = [[0,-1.3,0],[1,0,0],[0,0,1],[-1,0,0],[0,0,-1],[0,1.3,0]];
+              const edges = [[0,1],[0,2],[0,3],[0,4],[5,1],[5,2],[5,3],[5,4],[1,2],[2,3],[3,4],[4,1]];
+              function loop() {
+                ctx.clearRect(0, 0, 220, 220);
+                ay += speed;
+                const proj = pts.map(([x, y, z]) => {
+                  const x1 = x * Math.cos(ay) - z * Math.sin(ay);
+                  const z1 = z * Math.cos(ay) + x * Math.sin(ay);
+                  const y2 = y * Math.cos(ax) - z1 * Math.sin(ax);
+                  const z2 = z1 * Math.cos(ax) + y * Math.sin(ax);
+                  const s = 130 / (z2 + 3.5);
+                  return [110 + x1 * s, 110 + y2 * s];
+                });
+                ctx.lineWidth = 2.4;
+                edges.forEach(([i, j], idx) => {
+                  ctx.beginPath();
+                  ctx.moveTo(proj[i][0], proj[i][1]);
+                  ctx.lineTo(proj[j][0], proj[j][1]);
+                  ctx.strokeStyle = idx % 2 === 0 ? '#c084fc' : '#38bdf8';
+                  ctx.shadowColor = idx % 2 === 0 ? '#a855f7' : '#38bdf8';
+                  ctx.shadowBlur = 12;
+                  ctx.stroke();
+                });
+                requestAnimationFrame(loop);
+              }
+              loop();
+            })();
+          </script>
 
           <div class="badge-pill">
             <span class="badge-dot"></span>
