@@ -1115,7 +1115,7 @@
         const imgs = getActiveShots();
         if (!imgs.length) return;
         currentShot = (index + imgs.length) % imgs.length;
-        lightboxImg.src = imgs<currentShot>.src;
+        lightboxImg.src = imgs[currentShot].src;
         if (lbCounter) lbCounter.textContent = (currentShot + 1) + ' / ' + imgs.length;
       }
 
@@ -1145,9 +1145,9 @@
 
       let touchStartX = 0;
       if (lbStage) {
-        lbStage.addEventListener('touchstart', e => { touchStartX = e.changedTouches<0>.screenX; }, { passive: true });
+        lbStage.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
         lbStage.addEventListener('touchend', e => {
-          const diff = e.changedTouches<0>.screenX - touchStartX;
+          const diff = e.changedTouches[0].screenX - touchStartX;
           if (Math.abs(diff) > 40) showShot(diff < 0 ? currentShot + 1 : currentShot - 1);
         }, { passive: true });
       }
@@ -1194,14 +1194,14 @@
         window.addEventListener('mousedown', e => impulse(e.clientX, e.clientY));
         window.addEventListener('mouseleave', () => { pointer.x = -9999; pointer.y = -9999; });
         window.addEventListener('touchstart', e => {
-          if (e.touches<0>) {
-            pointer.x = e.touches<0>.clientX;
-            pointer.y = e.touches<0>.clientY;
+          if (e.touches[0]) {
+            pointer.x = e.touches[0].clientX;
+            pointer.y = e.touches[0].clientY;
             impulse(pointer.x, pointer.y);
           }
         }, { passive: true });
         window.addEventListener('touchmove', e => {
-          if (e.touches<0>) { pointer.x = e.touches<0>.clientX; pointer.y = e.touches<0>.clientY; }
+          if (e.touches[0]) { pointer.x = e.touches[0].clientX; pointer.y = e.touches[0].clientY; }
         }, { passive: true });
         window.addEventListener('touchend', () => { pointer.x = -9999; pointer.y = -9999; });
 
