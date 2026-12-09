@@ -1214,7 +1214,7 @@
           ctx.clearRect(0, 0, width, height);
 
           for (let i = 0; i < nodes.length; i++) {
-            const a = nodes<i>;
+            const a = nodes[i];
             a.vx *= 0.992;
             a.vy *= 0.992;
             if (Math.abs(a.vx) < 0.25) a.vx += (Math.random() - 0.5) * 0.08;
@@ -1231,7 +1231,7 @@
             ctx.fill();
 
             for (let j = i + 1; j < nodes.length; j++) {
-              const b = nodes<j>;
+              const b = nodes[j];
               const dist = Math.hypot(a.x - b.x, a.y - b.y);
               if (dist < linkDist) {
                 ctx.beginPath();
