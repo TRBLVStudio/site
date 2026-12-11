@@ -28,48 +28,56 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@graph": <
+    "@graph": [
       {
         "@type": "Organization",
-        "@id": "https://trblv.ru/#organization",
+        "@id": "https://trblv.ru",
         "name": "TRBLV Studio",
-        "alternateName": <"ТРБЛВ Студио", "TRBLV">,
-        "url": "https://trblv.ru/",
-        "logo": "https://trblv.ru/banner.png",
-        "image": "https://trblv.ru/banner.png",
+        "alternateName": ["ТРБЛВ Студио", "TRBLV"],
+        "url": "https://trblv.ru",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://trblv.ru"
+        },
+        "image": "https://trblv.ru",
         "description": "Независимая российская студия разработки мобильных и браузерных видеоигр.",
         "foundingDate": "2026",
         "founder": {
           "@type": "Person",
-          "@id": "https://trblv.ru/#founder",
+          "@id": "https://trblv.ru",
           "name": "Турбылёв Дмитрий Александрович",
           "givenName": "Дмитрий",
           "familyName": "Турбылёв",
           "additionalName": "Александрович",
           "jobTitle": "Основатель и руководитель студии",
-          "worksFor": { "@id": "https://trblv.ru/#organization" },
-          "sameAs": <"https://vk.ru/trblv">
+          "worksFor": { "@id": "https://trblv.ru" },
+          "sameAs": "https://vk.ru"
         },
-        "sameAs": <"https://vk.ru/trblv.studio">
+        "sameAs": [
+          "https://vk.ru"
+        ]
       },
       {
         "@type": "WebSite",
-        "@id": "https://trblv.ru/#website",
-        "url": "https://trblv.ru/",
+        "@id": "https://trblv.ru",
+        "url": "https://trblv.ru",
         "name": "TRBLV Studio",
-        "publisher": { "@id": "https://trblv.ru/#organization" },
+        "publisher": { "@id": "https://trblv.ru" },
         "inLanguage": "ru-RU"
       },
       {
         "@type": "VideoGame",
         "name": "Симулятор Пацана",
+        "url": "https://trblv.ru",
+        "image": "https://trblv.ru",
         "description": "Жизненный симулятор с атмосферой 2000-х, системой прокачки, бизнесом, фракциями и автопарком.",
-        "genre": <"Симулятор", "Стратегия">,
-        "gamePlatform": <"Android", "Web">,
-        "author": { "@id": "https://trblv.ru/#organization" },
-        "publisher": { "@id": "https://trblv.ru/#organization" }
+        "genre": ["Симулятор", "Стратегия"],
+        "applicationCategory": "Game",
+        "operatingSystem": "Android, Web",
+        "author": { "@id": "https://trblv.ru" },
+        "publisher": { "@id": "https://trblv.ru" }
       }
-    >
+    ]
   }
   </script>
 
