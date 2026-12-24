@@ -125,8 +125,7 @@
     }
 
     .game-card-body { padding: 20px; }
-    .game-title { font-size: 20px; font-weight: 800; margin-bottom: 6px; }
-    .game-desc { font-size: 14px; color: var(--muted); line-height: 1.5; }
+    .game-title { font-size: 20px; font-weight: 800; }
 
     .checkout-wrap { display: none; }
     .checkout-wrap.active { display: block; }
@@ -168,6 +167,31 @@
     .hero-wrap { position: relative; border-bottom: 1px solid var(--line); }
     .hero { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
     .body { padding: 24px; }
+
+    .services-list {
+      display: grid;
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+
+    .service-card {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--line-neon);
+      background: rgba(168, 85, 247, 0.14);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .service-title { font-weight: 700; font-size: 15px; }
+    .service-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .service-price { font-weight: 800; font-size: 18px; color: var(--neon-bright); white-space: nowrap; }
 
     .price {
       font-size: 32px;
@@ -276,7 +300,7 @@
     <section id="gamesView">
       <div class="tag">КАТАЛОГ ИГР</div>
       <h1>Выберите игру</h1>
-      <p class="subtitle">Нажмите на карточку, чтобы перейти к оформлению ключа активации.</p>
+      <p class="subtitle">Нажмите на игру, чтобы посмотреть доступные услуги и оформить покупку.</p>
 
       <div class="games-grid">
         <button type="button" class="game-card" id="selectPatsan">
@@ -284,7 +308,6 @@
           <div class="game-card-body">
             <div class="tag">Доступен донат</div>
             <div class="game-title">Симулятор Пацана</div>
-            <div class="game-desc">Безлимитная энергия (∞) — 499 ₽</div>
           </div>
         </button>
       </div>
@@ -296,16 +319,24 @@
       <div class="grid">
         <section class="panel">
           <div class="hero-wrap">
-            <img class="hero" src="/donate-energy.png" alt="Безлимитная энергия — Симулятор Пацана" />
+            <img class="hero" src="/donate-energy.png" alt="Услуги — Симулятор Пацана" />
           </div>
           <div class="body">
             <div class="tag">СИМУЛЯТОР ПАЦАНА</div>
-            <h1>Безлимитная энергия (∞)</h1>
-            <div class="price">499 ₽</div>
+            <h1>Доступные услуги</h1>
+            <div class="services-list">
+              <button type="button" class="service-card" data-product="infinite_energy" data-amount="499" data-label="Безлимитная энергия (∞)">
+                <div>
+                  <div class="service-title">Безлимитная энергия (∞)</div>
+                  <div class="service-sub">Ключ активации для вашего 6-значного ID</div>
+                </div>
+                <div class="service-price">499 ₽</div>
+              </button>
+            </div>
             <p>После подтверждения оплаты система выдаст ключ под ваш 6-значный ID и отправит его на email. Активация в игре: <strong>Досье → Ввести промокод</strong>.</p>
             <ul class="steps">
               <li>1. Скопируйте 6-значный ID в «Досье».</li>
-              <li>2. Укажите ID и обязательный email, оплатите 499 ₽ (ЮKassa / СБП / карты).</li>
+              <li>2. Выберите услугу, укажите ID и обязательный email, оплатите заказ (ЮKassa / СБП / карты).</li>
               <li>3. Активируйте ключ из письма в игре.</li>
             </ul>
           </div>
@@ -314,6 +345,7 @@
         <section class="panel">
           <div class="body">
             <div class="tag">ОПЛАТА</div>
+            <div class="price" id="selectedPrice">499 ₽</div>
             <form id="donateForm" novalidate>
               <label for="playerId">ID игрока (6 цифр)</label>
               <input id="playerId" name="player_id" inputmode="numeric" pattern="\d{6}" maxlength="6" required placeholder="123456" />
@@ -330,7 +362,7 @@
 
               <button id="payBtn" class="pay-btn" type="submit">Оплатить 499 ₽</button>
               <p class="legal-note">
-                Нажимая «Оплатить 499 ₽», вы принимаете <a href="/offer.html">публичную оферту</a> и <a href="/privacy.html">политику конфиденциальности</a>.
+                Нажимая «Оплатить», вы принимаете <a href="/offer.html">публичную оферту</a> и <a href="/privacy.html">политику конфиденциальности</a>.
               </p>
               <div class="delivery-note">Ключ активации придёт на указанный email после подтверждения оплаты.</div>
               <div class="status" id="status" role="status" aria-live="polite"></div>
@@ -351,18 +383,35 @@
       const checkoutView = document.getElementById("checkoutView");
       const selectPatsan = document.getElementById("selectPatsan");
       const backToGames = document.getElementById("backToGames");
+      const serviceButtons = Array.from(document.querySelectorAll(".service-card"));
 
       const form = document.getElementById("donateForm");
       const playerInput = document.getElementById("playerId");
       const emailInput = document.getElementById("email");
       const methodInput = document.getElementById("method");
+      const selectedPrice = document.getElementById("selectedPrice");
       const btn = document.getElementById("payBtn");
       const status = document.getElementById("status");
 
+      let selectedProduct = { id: "infinite_energy", amount: 499, label: "Безлимитная энергия (∞)" };
       let inFlight = false;
       let lastSubmitAt = 0;
       let activeIdemKey = "";
       let activePayloadSig = "";
+
+      const applyService = (el) => {
+        selectedProduct = {
+          id: el.dataset.product || "infinite_energy",
+          amount: Number(el.dataset.amount || 499),
+          label: el.dataset.label || "Безлимитная энергия (∞)"
+        };
+        selectedPrice.textContent = `${selectedProduct.amount} ₽`;
+        btn.textContent = `Оплатить ${selectedProduct.amount} ₽`;
+      };
+
+      serviceButtons.forEach((el) => {
+        el.addEventListener("click", () => applyService(el));
+      });
 
       const openCheckout = (pushState = true) => {
         gamesView.style.display = "none";
@@ -423,7 +472,7 @@
         if (!ID_RE.test(player_id)) return setStatus("ID должен состоять ровно из 6 цифр.");
         if (!EMAIL_RE.test(email)) return setStatus("Введите корректный email с @ и доменом.");
 
-        const sig = `${player_id}|${email}|${method}|infinite_energy|499`;
+        const sig = `${player_id}|${email}|${method}|${selectedProduct.id}|${selectedProduct.amount}`;
         if (sig !== activePayloadSig || !activeIdemKey) {
           activePayloadSig = sig;
           activeIdemKey = makeIdempotencyKey();
@@ -448,8 +497,8 @@
             credentials: "same-origin",
             signal: controller.signal,
             body: JSON.stringify({
-              product: "infinite_energy",
-              amount: 499,
+              product: selectedProduct.id,
+              amount: selectedProduct.amount,
               player_id,
               email,
               method,
