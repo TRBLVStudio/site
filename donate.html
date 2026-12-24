@@ -7,7 +7,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="theme-color" content="#06050a" />
   <title>Донат — TRBLV Studio</title>
-  <link rel="icon" type="image/jpeg" href="/icon.jpg" />
+  <link rel="icon" type="image/png" href="/icon.png" />
   <style>
     :root {
       --bg-deep: #06050a;
@@ -90,7 +90,6 @@
     h1 { margin: 0 0 8px; font-size: clamp(24px, 3.6vw, 32px); font-weight: 800; }
     .subtitle { color: var(--muted); margin: 0 0 24px; font-size: 15px; }
 
-    /* Главный блок выбора игры */
     .games-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 360px));
@@ -129,7 +128,6 @@
     .game-title { font-size: 20px; font-weight: 800; margin-bottom: 6px; }
     .game-desc { font-size: 14px; color: var(--muted); line-height: 1.5; }
 
-    /* Экран оплаты */
     .checkout-wrap { display: none; }
     .checkout-wrap.active { display: block; }
 
@@ -147,7 +145,6 @@
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
-      box-shadow: none;
     }
 
     .grid {
@@ -278,7 +275,6 @@
   </header>
 
   <main class="wrap">
-    <!-- Главный блок доната: выбор игры с icon.jpg -->
     <section id="gamesView">
       <div class="tag">КАТАЛОГ ИГР</div>
       <h1>Выберите игру</h1>
@@ -286,7 +282,7 @@
 
       <div class="games-grid">
         <button type="button" class="game-card" id="selectPatsan">
-          <img src="/icon.jpg" alt="Симулятор Пацана" />
+          <img src="/icon.png" alt="Симулятор Пацана" />
           <div class="game-card-body">
             <div class="tag">Доступен донат</div>
             <div class="game-title">Симулятор Пацана</div>
@@ -296,7 +292,6 @@
       </div>
     </section>
 
-    <!-- Экран оплаты: баннер энергии + форма -->
     <section id="checkoutView" class="checkout-wrap" aria-hidden="true">
       <button type="button" class="back-btn" id="backToGames">← К списку игр</button>
 
@@ -350,7 +345,7 @@
 
   <script>
     (() => {
-      const CHECKOUT_URL = "/api/create-payment"; // Подключим после активации ЮKassa
+      const CHECKOUT_URL = "/api/create-payment";
       const ID_RE = /^\d{6}$/;
       const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
