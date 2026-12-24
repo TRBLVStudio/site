@@ -6,8 +6,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; upgrade-insecure-requests;" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="theme-color" content="#06050a" />
-  <title>Донат — Симулятор Пацана | TRBLV Studio</title>
-  <link rel="icon" type="image/png" href="/banner_min.png" />
+  <title>Донат — TRBLV Studio</title>
+  <link rel="icon" type="image/jpeg" href="/icon.jpg" />
   <style>
     :root {
       --bg-deep: #06050a;
@@ -25,7 +25,6 @@
     }
 
     * { box-sizing: border-box; }
-
     html, body { margin: 0; padding: 0; min-height: 100vh; }
 
     body {
@@ -72,6 +71,85 @@
 
     .wrap { max-width: 1020px; margin: 34px auto; padding: 0 16px 64px; }
 
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--neon-light);
+      background: rgba(168, 85, 247, 0.16);
+      border: 1px solid var(--line-neon);
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 { margin: 0 0 8px; font-size: clamp(24px, 3.6vw, 32px); font-weight: 800; }
+    .subtitle { color: var(--muted); margin: 0 0 24px; font-size: 15px; }
+
+    /* Главный блок выбора игры */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 360px));
+      gap: 22px;
+    }
+
+    .game-card {
+      width: 100%;
+      padding: 0;
+      text-align: left;
+      color: inherit;
+      cursor: pointer;
+      background: var(--bg-surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .game-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--line-neon);
+      box-shadow: 0 24px 60px rgba(168, 85, 247, 0.26);
+    }
+
+    .game-card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .game-card-body { padding: 20px; }
+    .game-title { font-size: 20px; font-weight: 800; margin-bottom: 6px; }
+    .game-desc { font-size: 14px; color: var(--muted); line-height: 1.5; }
+
+    /* Экран оплаты */
+    .checkout-wrap { display: none; }
+    .checkout-wrap.active { display: block; }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: auto;
+      margin: 0 0 20px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--line-neon);
+      background: rgba(168, 85, 247, 0.16);
+      color: var(--neon-light);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: none;
+    }
+
     .grid {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
@@ -91,33 +169,8 @@
     }
 
     .hero-wrap { position: relative; border-bottom: 1px solid var(--line); }
-
-    .hero {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-      display: block;
-    }
-
+    .hero { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
     .body { padding: 24px; }
-
-    .tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--neon-light);
-      background: rgba(168, 85, 247, 0.16);
-      border: 1px solid var(--line-neon);
-      padding: 5px 11px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-
-    h1 { margin: 0 0 8px; font-size: clamp(24px, 3.6vw, 30px); font-weight: 800; }
 
     .price {
       font-size: 32px;
@@ -171,7 +224,7 @@
       box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.18);
     }
 
-    button {
+    .pay-btn {
       width: 100%;
       margin-top: 18px;
       padding: 14px 16px;
@@ -186,16 +239,10 @@
       transition: transform 0.15s ease, filter 0.18s ease;
     }
 
-    button:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
-    button:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+    .pay-btn:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+    .pay-btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
 
-    .legal-note {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 12px;
-      line-height: 1.5;
-    }
-
+    .legal-note { font-size: 12px; color: var(--muted); margin-top: 12px; line-height: 1.5; }
     .legal-note a { color: var(--neon-light); text-decoration: none; }
     .legal-note a:hover { text-decoration: underline; }
 
@@ -231,51 +278,74 @@
   </header>
 
   <main class="wrap">
-    <div class="grid">
-      <section class="panel">
-        <div class="hero-wrap">
-          <img class="hero" src="/banner.png" alt="Симулятор Пацана" />
-        </div>
-        <div class="body">
-          <div class="tag">СИМУЛЯТОР ПАЦАНА</div>
-          <h1>Безлимитная энергия (∞)</h1>
-          <div class="price">499 ₽</div>
-          <p>После подтверждения оплаты система выдаст ключ под ваш 6-значный ID и отправит его на email. Активация в игре: <strong>Досье → Ввести промокод</strong>.</p>
-          <ul class="steps">
-            <li>1. Скопируйте 6-значный ID в «Досье».</li>
-            <li>2. Укажите ID и обязательный email, оплатите 499 ₽ (ЮKassa / СБП / карты).</li>
-            <li>3. Активируйте ключ из письма в игре.</li>
-          </ul>
-        </div>
-      </section>
+    <!-- Главный блок доната: выбор игры с icon.jpg -->
+    <section id="gamesView">
+      <div class="tag">КАТАЛОГ ИГР</div>
+      <h1>Выберите игру</h1>
+      <p class="subtitle">Нажмите на карточку, чтобы перейти к оформлению ключа активации.</p>
 
-      <section class="panel">
-        <div class="body">
-          <div class="tag">ОПЛАТА</div>
-          <form id="donateForm" novalidate>
-            <label for="playerId">ID игрока (6 цифр)</label>
-            <input id="playerId" name="player_id" inputmode="numeric" pattern="\d{6}" maxlength="6" required value="123456" placeholder="123456" />
+      <div class="games-grid">
+        <button type="button" class="game-card" id="selectPatsan">
+          <img src="/icon.jpg" alt="Симулятор Пацана" />
+          <div class="game-card-body">
+            <div class="tag">Доступен донат</div>
+            <div class="game-title">Симулятор Пацана</div>
+            <div class="game-desc">Безлимитная энергия (∞) — 499 ₽</div>
+          </div>
+        </button>
+      </div>
+    </section>
 
-            <label for="email">Email (обязательно)</label>
-            <input id="email" name="email" type="email" maxlength="120" required autocomplete="email" placeholder="name@example.com" />
+    <!-- Экран оплаты: баннер энергии + форма -->
+    <section id="checkoutView" class="checkout-wrap" aria-hidden="true">
+      <button type="button" class="back-btn" id="backToGames">← К списку игр</button>
 
-            <label for="method">Способ оплаты</label>
-            <select id="method" name="method">
-              <option value="yookassa">ЮKassa (СБП, карты, сервисы)</option>
-              <option value="sbp">СБП</option>
-              <option value="card">Банковская карта</option>
-            </select>
+      <div class="grid">
+        <section class="panel">
+          <div class="hero-wrap">
+            <img class="hero" src="/banner.png" alt="Безлимитная энергия — Симулятор Пацана" />
+          </div>
+          <div class="body">
+            <div class="tag">СИМУЛЯТОР ПАЦАНА</div>
+            <h1>Безлимитная энергия (∞)</h1>
+            <div class="price">499 ₽</div>
+            <p>После подтверждения оплаты система выдаст ключ под ваш 6-значный ID и отправит его на email. Активация в игре: <strong>Досье → Ввести промокод</strong>.</p>
+            <ul class="steps">
+              <li>1. Скопируйте 6-значный ID в «Досье».</li>
+              <li>2. Укажите ID и обязательный email, оплатите 499 ₽ (ЮKassa / СБП / карты).</li>
+              <li>3. Активируйте ключ из письма в игре.</li>
+            </ul>
+          </div>
+        </section>
 
-            <button id="payBtn" type="submit">Оплатить 499 ₽</button>
-            <p class="legal-note">
-              Нажимая «Оплатить 499 ₽», вы принимаете <a href="/offer.html">публичную оферту</a> и <a href="/privacy.html">политику конфиденциальности</a>.
-            </p>
-            <div class="shield-note">Защита: идемпотентность заказа, строгая валидация полей, анти-даблклик и проверка HTTPS-редиректа.</div>
-            <div class="status" id="status" role="status" aria-live="polite"></div>
-          </form>
-        </div>
-      </section>
-    </div>
+        <section class="panel">
+          <div class="body">
+            <div class="tag">ОПЛАТА</div>
+            <form id="donateForm" novalidate>
+              <label for="playerId">ID игрока (6 цифр)</label>
+              <input id="playerId" name="player_id" inputmode="numeric" pattern="\d{6}" maxlength="6" required value="123456" placeholder="123456" />
+
+              <label for="email">Email (обязательно)</label>
+              <input id="email" name="email" type="email" maxlength="120" required autocomplete="email" placeholder="name@example.com" />
+
+              <label for="method">Способ оплаты</label>
+              <select id="method" name="method">
+                <option value="yookassa">ЮKassa (СБП, карты, сервисы)</option>
+                <option value="sbp">СБП</option>
+                <option value="card">Банковская карта</option>
+              </select>
+
+              <button id="payBtn" class="pay-btn" type="submit">Оплатить 499 ₽</button>
+              <p class="legal-note">
+                Нажимая «Оплатить 499 ₽», вы принимаете <a href="/offer.html">публичную оферту</a> и <a href="/privacy.html">политику конфиденциальности</a>.
+              </p>
+              <div class="shield-note">Защита: идемпотентность заказа, строгая валидация полей, анти-даблклик и проверка HTTPS-редиректа.</div>
+              <div class="status" id="status" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </section>
+      </div>
+    </section>
   </main>
 
   <script>
@@ -283,6 +353,12 @@
       const CHECKOUT_URL = "/api/create-payment"; // Подключим после активации ЮKassa
       const ID_RE = /^\d{6}$/;
       const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+      const gamesView = document.getElementById("gamesView");
+      const checkoutView = document.getElementById("checkoutView");
+      const selectPatsan = document.getElementById("selectPatsan");
+      const backToGames = document.getElementById("backToGames");
+
       const form = document.getElementById("donateForm");
       const playerInput = document.getElementById("playerId");
       const emailInput = document.getElementById("email");
@@ -294,6 +370,28 @@
       let lastSubmitAt = 0;
       let activeIdemKey = "";
       let activePayloadSig = "";
+
+      const openCheckout = (pushState = true) => {
+        gamesView.style.display = "none";
+        checkoutView.classList.add("active");
+        checkoutView.setAttribute("aria-hidden", "false");
+        if (pushState) history.replaceState(null, "", "?game=patsan");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+
+      const openCatalog = (pushState = true) => {
+        checkoutView.classList.remove("active");
+        checkoutView.setAttribute("aria-hidden", "true");
+        gamesView.style.display = "block";
+        if (pushState) history.replaceState(null, "", "/donate.html");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+
+      selectPatsan.addEventListener("click", () => openCheckout(true));
+      backToGames.addEventListener("click", () => openCatalog(true));
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("game") === "patsan") openCheckout(false);
 
       const setStatus = (msg, ok = false) => {
         status.textContent = msg;
