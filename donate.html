@@ -2,35 +2,222 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline';" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; upgrade-insecure-requests;" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="theme-color" content="#06050a" />
   <title>Донат — Симулятор Пацана | TRBLV Studio</title>
+  <link rel="icon" type="image/png" href="/banner_min.png" />
   <style>
-    :root { --bg:#0b0f17; --card:#131926; --card2:#0d121c; --line:#27344d; --accent:#facc48; --text:#eef3ff; --muted:#9fb0cc; --err:#f87171; --ok:#4ade80; }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:radial-gradient(circle at top,#182236 0%,var(--bg) 60%); color:var(--text); min-height:100vh; }
-    .topbar { display:flex; justify-content:space-between; align-items:center; padding:16px 24px; border-bottom:1px solid var(--line); background:rgba(11,15,23,.85); }
-    .brand { font-weight:800; letter-spacing:.06em; color:var(--accent); text-decoration:none; }
-    .nav a { color:var(--muted); text-decoration:none; margin-left:18px; font-size:14px; }
-    .nav a.active, .nav a:hover { color:var(--text); }
-    .wrap { max-width:980px; margin:36px auto; padding:0 16px 56px; }
-    .grid { display:grid; grid-template-columns:1.15fr .85fr; gap:22px; }
-    @media (max-width:820px){ .grid{ grid-template-columns:1fr; } }
-    .panel { background:var(--card); border:1px solid var(--line); border-radius:20px; overflow:hidden; }
-    .hero { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; border-bottom:1px solid var(--line); }
-    .body { padding:22px; }
-    .tag { display:inline-block; font-size:12px; font-weight:700; color:var(--accent); background:rgba(250,204,72,.12); border:1px solid rgba(250,204,72,.42); padding:5px 10px; border-radius:999px; margin-bottom:10px; }
-    h1 { margin:0 0 8px; font-size:28px; }
-    .price { font-size:32px; font-weight:800; color:var(--accent); margin:10px 0 14px; }
-    p { color:var(--muted); line-height:1.55; margin:0 0 12px; }
-    .steps { list-style:none; padding:0; margin:14px 0 0; display:grid; gap:10px; }
-    .steps li { background:var(--card2); border:1px solid var(--line); border-radius:12px; padding:11px 14px; font-size:14px; }
-    label { display:block; font-size:13px; color:#cbd7ec; margin:14px 0 6px; }
-    input, select { width:100%; padding:12px 14px; border-radius:12px; border:1px solid #334361; background:var(--card2); color:var(--text); font-size:15px; }
-    button { width:100%; margin-top:18px; padding:14px 16px; border:0; border-radius:12px; background:linear-gradient(135deg,#2563eb,#1d4ed8); color:#fff; font-size:16px; font-weight:700; cursor:pointer; }
-    button:disabled { opacity:.6; cursor:not-allowed; }
-    .status { margin-top:14px; font-size:14px; min-height:20px; color:var(--err); }
-    .status.ok { color:var(--ok); }
+    :root {
+      --bg-deep: #06050a;
+      --bg-surface: rgba(18, 15, 29, 0.9);
+      --bg-card-2: rgba(10, 8, 18, 0.86);
+      --neon: #a855f7;
+      --neon-bright: #c084fc;
+      --neon-light: #e9d5ff;
+      --line: rgba(255, 255, 255, 0.1);
+      --line-neon: rgba(168, 85, 247, 0.52);
+      --text: #f5f2ff;
+      --muted: #b4aec4;
+      --err: #f87171;
+      --ok: #4ade80;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { margin: 0; padding: 0; min-height: 100vh; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(168, 85, 247, 0.24), transparent 65%),
+        radial-gradient(circle at 85% 20%, rgba(126, 34, 206, 0.14), transparent 45%);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(6, 5, 10, 0.82);
+      backdrop-filter: blur(18px);
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #fff;
+      text-decoration: none;
+      text-shadow: 0 0 18px rgba(168, 85, 247, 0.45);
+    }
+
+    .nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 18px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.18s ease;
+    }
+
+    .nav a.active, .nav a:hover { color: var(--neon-light); }
+
+    .wrap { max-width: 1020px; margin: 34px auto; padding: 0 16px 64px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      overflow: hidden;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .hero-wrap { position: relative; border-bottom: 1px solid var(--line); }
+
+    .hero {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+    }
+
+    .body { padding: 24px; }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--neon-light);
+      background: rgba(168, 85, 247, 0.16);
+      border: 1px solid var(--line-neon);
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 { margin: 0 0 8px; font-size: clamp(24px, 3.6vw, 30px); font-weight: 800; }
+
+    .price {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--neon-bright);
+      margin: 8px 0 14px;
+      text-shadow: 0 0 24px rgba(168, 85, 247, 0.35);
+    }
+
+    p { color: var(--muted); line-height: 1.6; margin: 0 0 12px; font-size: 14.5px; }
+
+    .steps {
+      list-style: none;
+      padding: 0;
+      margin: 16px 0 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .steps li {
+      background: var(--bg-card-2);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin: 14px 0 6px;
+      font-weight: 600;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--bg-card-2);
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--neon-bright);
+      box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.18);
+    }
+
+    button {
+      width: 100%;
+      margin-top: 18px;
+      padding: 14px 16px;
+      border: 1px solid rgba(233, 213, 255, 0.25);
+      border-radius: 12px;
+      background: linear-gradient(135deg, #7e22ce 0%, #a855f7 55%, #c084fc 100%);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(168, 85, 247, 0.35);
+      transition: transform 0.15s ease, filter 0.18s ease;
+    }
+
+    button:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+    .legal-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 12px;
+      line-height: 1.5;
+    }
+
+    .legal-note a { color: var(--neon-light); text-decoration: none; }
+    .legal-note a:hover { text-decoration: underline; }
+
+    .shield-note {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(168, 85, 247, 0.28);
+      background: rgba(168, 85, 247, 0.08);
+      font-size: 12.5px;
+      color: var(--neon-light);
+    }
+
+    .status {
+      margin-top: 14px;
+      font-size: 14px;
+      min-height: 20px;
+      color: var(--err);
+      word-break: break-word;
+    }
+
+    .status.ok { color: var(--ok); }
   </style>
 </head>
 <body>
@@ -46,7 +233,9 @@
   <main class="wrap">
     <div class="grid">
       <section class="panel">
-        <img class="hero" src="/banner.png" alt="Симулятор Пацана" />
+        <div class="hero-wrap">
+          <img class="hero" src="/banner.png" alt="Симулятор Пацана" />
+        </div>
         <div class="body">
           <div class="tag">СИМУЛЯТОР ПАЦАНА</div>
           <h1>Безлимитная энергия (∞)</h1>
@@ -54,7 +243,7 @@
           <p>После подтверждения оплаты система выдаст ключ под ваш 6-значный ID и отправит его на email. Активация в игре: <strong>Досье → Ввести промокод</strong>.</p>
           <ul class="steps">
             <li>1. Скопируйте 6-значный ID в «Досье».</li>
-            <li>2. Укажите ID и обязательный email, оплатите 499 ₽ (Робокасса / СБП / карты).</li>
+            <li>2. Укажите ID и обязательный email, оплатите 499 ₽ (ЮKassa / СБП / карты).</li>
             <li>3. Активируйте ключ из письма в игре.</li>
           </ul>
         </div>
@@ -65,22 +254,23 @@
           <div class="tag">ОПЛАТА</div>
           <form id="donateForm" novalidate>
             <label for="playerId">ID игрока (6 цифр)</label>
-            <input id="playerId" name="player_id" inputmode="numeric" pattern="\d{6}" maxlength="6" required placeholder="665242" />
+            <input id="playerId" name="player_id" inputmode="numeric" pattern="\d{6}" maxlength="6" required value="123456" placeholder="123456" />
 
             <label for="email">Email (обязательно)</label>
             <input id="email" name="email" type="email" maxlength="120" required autocomplete="email" placeholder="name@example.com" />
 
             <label for="method">Способ оплаты</label>
             <select id="method" name="method">
-              <option value="robokassa">Робокасса (СБП, карты, сервисы)</option>
+              <option value="yookassa">ЮKassa (СБП, карты, сервисы)</option>
               <option value="sbp">СБП</option>
               <option value="card">Банковская карта</option>
             </select>
 
             <button id="payBtn" type="submit">Оплатить 499 ₽</button>
-            <p style="font-size:12px;color:#9fb0cc;margin-top:10px;line-height:1.4;">
-  Нажимая «Оплатить 499 ₽», вы принимаете <a href="/offer.html" style="color:#93c5fd;">публичную оферту</a> и <a href="/privacy.html" style="color:#93c5fd;">политику конфиденциальности</a>.
-</p>
+            <p class="legal-note">
+              Нажимая «Оплатить 499 ₽», вы принимаете <a href="/offer.html">публичную оферту</a> и <a href="/privacy.html">политику конфиденциальности</a>.
+            </p>
+            <div class="shield-note">Защита: идемпотентность заказа, строгая валидация полей, анти-даблклик и проверка HTTPS-редиректа.</div>
             <div class="status" id="status" role="status" aria-live="polite"></div>
           </form>
         </div>
@@ -90,14 +280,20 @@
 
   <script>
     (() => {
-      const CHECKOUT_URL = "/api/create-payment"; // Подключим на Шаге 4
+      const CHECKOUT_URL = "/api/create-payment"; // Подключим после активации ЮKassa
       const ID_RE = /^\d{6}$/;
       const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
       const form = document.getElementById("donateForm");
+      const playerInput = document.getElementById("playerId");
+      const emailInput = document.getElementById("email");
+      const methodInput = document.getElementById("method");
       const btn = document.getElementById("payBtn");
       const status = document.getElementById("status");
+
       let inFlight = false;
       let lastSubmitAt = 0;
+      let activeIdemKey = "";
+      let activePayloadSig = "";
 
       const setStatus = (msg, ok = false) => {
         status.textContent = msg;
@@ -109,17 +305,38 @@
         return "ord_" + Date.now() + "_" + Math.random().toString(36).slice(2, 10);
       };
 
+      const isSafePaymentUrl = (url) => {
+        if (typeof url !== "string") return false;
+        try {
+          const parsed = new URL(url);
+          return parsed.protocol === "https:" && parsed.hostname.length > 0;
+        } catch {
+          return false;
+        }
+      };
+
+      playerInput.addEventListener("input", () => {
+        const cleaned = playerInput.value.replace(/\D+/g, "").slice(0, 6);
+        if (playerInput.value !== cleaned) playerInput.value = cleaned;
+      });
+
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
         const now = Date.now();
         if (inFlight || now - lastSubmitAt < 1500) return;
 
-        const player_id = document.getElementById("playerId").value.trim();
-        const email = document.getElementById("email").value.trim().toLowerCase();
-        const method = document.getElementById("method").value;
+        const player_id = playerInput.value.trim();
+        const email = emailInput.value.trim().toLowerCase();
+        const method = methodInput.value;
 
         if (!ID_RE.test(player_id)) return setStatus("ID должен состоять ровно из 6 цифр.");
         if (!EMAIL_RE.test(email)) return setStatus("Введите корректный email с @ и доменом.");
+
+        const sig = `${player_id}|${email}|${method}|infinite_energy|499`;
+        if (sig !== activePayloadSig || !activeIdemKey) {
+          activePayloadSig = sig;
+          activeIdemKey = makeIdempotencyKey();
+        }
 
         inFlight = true;
         lastSubmitAt = now;
@@ -128,15 +345,16 @@
 
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), 12000);
-        const idemKey = makeIdempotencyKey();
 
         try {
           const r = await fetch(CHECKOUT_URL, {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
-              "Idempotency-Key": idemKey
+              "Idempotency-Key": activeIdemKey
             },
+            cache: "no-store",
+            credentials: "same-origin",
             signal: controller.signal,
             body: JSON.stringify({
               product: "infinite_energy",
@@ -144,19 +362,24 @@
               player_id,
               email,
               method,
-              idempotency_key: idemKey
+              idempotency_key: activeIdemKey
             })
           });
-          const d = await r.json();
-          if (r.ok && d && typeof d.payment_url === "string" && /^https:\/\//i.test(d.payment_url)) {
-            location.href = d.payment_url;
+
+          const rawText = await r.text();
+          let d = null;
+          try { d = JSON.parse(rawText); } catch { d = null; }
+
+          if (r.ok && d && isSafePaymentUrl(d.payment_url)) {
+            activeIdemKey = "";
+            window.location.assign(d.payment_url);
             return;
           }
-          setStatus((d && d.error) || "Не удалось создать счёт.");
+          setStatus((d && typeof d.error === "string" && d.error) || "Не удалось создать счёт.");
         } catch (err) {
           setStatus(err && err.name === "AbortError"
             ? "Сервер не ответил вовремя."
-            : "Платёжный эндпоинт ещё не подключён (Шаг 4).");
+            : "Платёжный эндпоинт ещё не подключён.");
         } finally {
           clearTimeout(timer);
           inFlight = false;
